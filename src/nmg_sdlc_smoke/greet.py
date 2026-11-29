@@ -1,4 +1,5 @@
 import base64
+import binascii
 import codecs
 import hashlib
 import html
@@ -310,6 +311,10 @@ def greeting_crc32(name: str) -> int:
 
 def greeting_adler32(name: str) -> int:
     return zlib.adler32(greet(name).encode("utf-8"))
+
+
+def greeting_crc_hqx(name: str) -> int:
+    return binascii.crc_hqx(greet(name).encode("utf-8"), 0)
 
 
 def greeting_has_semicolon(name: str) -> bool:

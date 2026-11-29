@@ -16,6 +16,7 @@ from .greet import greeting_char_frequency as greeting_char_frequency
 from .greet import greeting_codepoints as greeting_codepoints
 from .greet import greeting_consonant_count as greeting_consonant_count
 from .greet import greeting_crc32 as greeting_crc32
+from .greet import greeting_crc_hqx as greeting_crc_hqx
 from .greet import greeting_digit_count as greeting_digit_count
 from .greet import greeting_ends_with_exclamation as greeting_ends_with_exclamation
 from .greet import greeting_ends_with_name as greeting_ends_with_name
@@ -111,6 +112,7 @@ __all__ = [
     "greeting_codepoints",
     "greeting_consonant_count",
     "greeting_crc32",
+    "greeting_crc_hqx",
     "greeting_digit_count",
     "greeting_ends_with_exclamation",
     "greeting_ends_with_name",
