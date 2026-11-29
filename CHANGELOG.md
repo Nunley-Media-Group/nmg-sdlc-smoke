@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.101.0] - 2026-11-29
+
+### Changed
+
+- Add greeting_crc_hqx library helper (#390)
+
 ## [3.100.0] - 2026-11-28
 
 ### Changed
