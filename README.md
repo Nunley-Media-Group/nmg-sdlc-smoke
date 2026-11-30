@@ -104,6 +104,7 @@ from nmg_sdlc_smoke import (
     greeting_uppercase,
     greeting_uppercase_count,
     greeting_utf16_length,
+    greeting_utf8_length,
     greeting_vowel_count,
     greeting_word_count,
     greeting_word_frequency,
@@ -119,6 +120,7 @@ greeting_bytes("Ada")  # 10
 greeting_codepoints("Ada")  # [72, 101, 108, 108, 111, 44, 32, 65, 100, 97]
 greeting_char_frequency("Ada")  # {"H": 1, "e": 1, "l": 2, "o": 1, ",": 1, " ": 1, "A": 1, "d": 1, "a": 1}
 greeting_utf16_length("Ada")  # 10
+greeting_utf8_length("Ada")  # 10
 greeting_is_ascii("Ada")  # True
 greeting_is_printable("Ada")  # True
 greeting_is_printable("Ada\tLovelace")  # False
@@ -239,6 +241,8 @@ greeting_crc_hqx("Ada")  # 30200
 `greeting_codepoints` returns a new `list[int]` of `ord()` values for each character of the complete greeting (not the name alone), including the `Hello, ` prefix, so a character outside the Basic Multilingual Plane contributes exactly one code point (for example `Ada` gives `[72, 101, 108, 108, 111, 44, 32, 65, 100, 97]`); no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_char_frequency` returns a new plain `dict[str, int]` mapping each character (Unicode code point) of the complete greeting (not the name alone), including the `Hello, ` prefix, comma, and spaces, to the number of times it occurs; keys are case-sensitive and appear in the order each character first occurs (for example `Ada` gives `{"H": 1, "e": 1, "l": 2, "o": 1, ",": 1, " ": 1, "A": 1, "d": 1, "a": 1}`), no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_utf16_length` returns the number of UTF-16 code units in the complete greeting (not the name alone), including the `Hello, ` prefix and excluding any byte-order mark, so a character outside the Basic Multilingual Plane counts as two units (for example `Ada` gives `10` and `😀` gives `9`); no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+
+`greeting_utf8_length` returns the number of bytes in the UTF-8 encoding of the complete greeting (not the name alone), including the `Hello, ` prefix, so a non-ASCII character counts as its multi-byte UTF-8 width (for example `Ada` gives `10` and `😀` gives `11`); no Unicode normalization is applied, so precomposed and decomposed spellings of a name can produce different lengths, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_swapcase` returns `str.swapcase()` of the complete greeting (not the name alone), including the `Hello, ` prefix, so uppercase characters become lowercase, lowercase characters become uppercase, and uncased characters are unchanged (for example `Ada` gives `hELLO, aDA`); no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_titlecase` returns `str.title()` of the complete greeting (not the name alone), including the `Hello, ` prefix, so each run of letters starts with an uppercase character followed by lowercase characters, and a letter after a digit or apostrophe also starts a new run (for example `ada lovelace` gives `Hello, Ada Lovelace` and `o'brien` gives `Hello, O'Brien`); it matches `nmg-smoke --titlecase` output without the trailing newline, applies no Unicode normalization, and inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_capitalize` returns `str.capitalize()` of the complete greeting (not the name alone), including the `Hello, ` prefix, so the first character stays uppercase and every other cased character becomes lowercase while uncased characters are unchanged (for example `Ada Lovelace` gives `Hello, ada lovelace`); no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
