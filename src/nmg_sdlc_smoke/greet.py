@@ -39,6 +39,9 @@ def greeting_utf16_length(name: str) -> int:
 def greeting_utf8_length(name: str) -> int:
     return len(greet(name).encode("utf-8"))
 
+def greeting_utf32_length(name: str) -> int:
+    return len(greet(name).encode("utf-32-le")) // 4
+
 def greeting_is_ascii(name: str) -> bool:
     return greet(name).isascii()
 
