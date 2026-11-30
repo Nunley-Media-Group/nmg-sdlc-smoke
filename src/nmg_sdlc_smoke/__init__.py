@@ -85,6 +85,7 @@ from .greet import greeting_unique_char_count as greeting_unique_char_count
 from .greet import greeting_uppercase as greeting_uppercase
 from .greet import greeting_uppercase_count as greeting_uppercase_count
 from .greet import greeting_url_encoded as greeting_url_encoded
+from .greet import greeting_utf8_length as greeting_utf8_length
 from .greet import greeting_utf16_length as greeting_utf16_length
 from .greet import greeting_vowel_count as greeting_vowel_count
 from .greet import greeting_word_count as greeting_word_count
@@ -179,6 +180,7 @@ __all__ = [
     "greeting_uppercase",
     "greeting_uppercase_count",
     "greeting_url_encoded",
+    "greeting_utf8_length",
     "greeting_utf16_length",
     "greeting_vowel_count",
     "greeting_word_count",
