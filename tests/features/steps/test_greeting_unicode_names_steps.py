@@ -215,7 +215,7 @@ def decomposed_and_precomposed_lengths(context: dict[str, object]) -> None:
 @when("greeting_unicode_names is called with A U+0001 B and with A U+0378")
 def call_unicode_names_for_unnamed_code_points(context: dict[str, object]) -> None:
     context["control"] = greeting_unicode_names("A\x01B")
-    context["unassigned"] = greeting_unicode_names("A͸")
+    context["unassigned"] = greeting_unicode_names("A\u0378")
 
 
 @then("neither call raises")
