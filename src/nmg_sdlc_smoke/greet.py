@@ -6,6 +6,7 @@ import html
 import json
 import quopri
 import re
+import shlex
 import string
 import unicodedata
 import zlib
@@ -308,6 +309,10 @@ def greeting_html_escaped(name: str) -> str:
 
 def greeting_json(name: str) -> str:
     return json.dumps(greet(name))
+
+
+def greeting_shell_quoted(name: str) -> str:
+    return shlex.quote(greet(name))
 
 
 def greeting_quoted_printable(name: str) -> str:
