@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.105.0] - 2026-11-30
+
+### Changed
+
+- Add greeting_shell_quoted library helper (#402)
+
 ## [3.104.0] - 2026-11-30
 
 ### Changed
