@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.103.0] - 2026-11-30
+
+### Changed
+
+- Add greeting_utf32_length library helper (#396)
+
 ## [3.102.0] - 2026-11-30
 
 ### Changed
