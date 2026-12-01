@@ -315,6 +315,10 @@ def greeting_shell_quoted(name: str) -> str:
     return shlex.quote(greet(name))
 
 
+def greeting_punycode(name: str) -> str:
+    return greet(name).encode("punycode").decode("ascii")
+
+
 def greeting_quoted_printable(name: str) -> str:
     return quopri.encodestring(greet(name).encode("utf-8")).decode("ascii")
 

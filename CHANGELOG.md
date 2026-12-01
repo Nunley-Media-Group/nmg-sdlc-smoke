@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.106.0] - 2026-12-01
+
+### Changed
+
+- Add greeting_punycode library helper (#405)
+
 ## [3.105.0] - 2026-11-30
 
 ### Changed
