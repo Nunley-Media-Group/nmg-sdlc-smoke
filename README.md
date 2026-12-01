@@ -80,6 +80,7 @@ from nmg_sdlc_smoke import (
     greeting_nfkd,
     greeting_non_ascii_count,
     greeting_punctuation_count,
+    greeting_punycode,
     greeting_quoted_printable,
     greeting_reversed,
     greeting_rot13,
@@ -233,6 +234,7 @@ greeting_url_encoded("Ada")  # "Hello%2C%20Ada"
 greeting_html_escaped("<Ada & Bo>")  # "Hello, &lt;Ada &amp; Bo&gt;"
 greeting_json("Ada")  # '"Hello, Ada"'
 greeting_shell_quoted("Ada")  # "'Hello, Ada'"
+greeting_punycode("Zoë")  # "Hello, Zo-34a"
 greeting_quoted_printable("Zoë")  # "Hello, Zo=C3=AB"
 greeting_rot13("Ada")  # "Uryyb, Nqn"
 greeting_crc32("Ada")  # 2761732226
@@ -310,6 +312,7 @@ greeting_crc_hqx("Ada")  # 30200
 `greeting_html_escaped` escapes the complete greeting (not the name alone), including the `Hello, ` prefix, with `html.escape` and its default `quote=True`, so `&`, `<`, `>`, `"`, and `'` become `&amp;`, `&lt;`, `&gt;`, `&quot;`, and `&#x27;` while every other character, including non-ASCII, is unchanged; it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_json` returns `json.dumps` of the complete greeting (not the name alone), including the `Hello, ` prefix, with default settings, so the result is a JSON string literal with surrounding double quotes in which `"`, `\`, and control characters are escaped and every non-ASCII character becomes a `\uXXXX` escape (for example `Ada` gives `"Hello, Ada"`); decoding it with `json.loads` returns the greeting, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_shell_quoted` returns `shlex.quote` of the complete greeting (not the name alone), including the `Hello, ` prefix, so the result is always wrapped in single quotes, each embedded `'` becomes `'"'"'`, and shell metacharacters such as `$`, `;`, and backticks stay literal (for example `Ada` gives `'Hello, Ada'`); splitting it with `shlex.split` returns the greeting as one argument, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+`greeting_punycode` returns the Punycode encoding of the complete greeting (not the name alone), including the `Hello, ` prefix, as an ASCII `str`: ASCII characters are kept in order, followed by `-` and the encoded non-ASCII characters (for example `Ada` gives `Hello, Ada-` and `Zoë` gives `Hello, Zo-34a`); decoding it with the `punycode` codec returns the greeting, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_quoted_printable` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as UTF-8 and returns its quoted-printable form from `quopri.encodestring` with default options as an ASCII `str`, so `=` and non-ASCII bytes become `=XX` escapes with uppercase hex digits and trailing whitespace is escaped while other printable ASCII is unchanged; no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_crc32` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as UTF-8 and returns its unsigned CRC-32 checksum from `zlib.crc32` as an `int` between `0` and `4294967295`; no Unicode normalization is applied, so precomposed and decomposed spellings of a name produce different checksums, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_adler32` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as UTF-8 and returns its unsigned Adler-32 checksum from `zlib.adler32` as an `int` between `0` and `4294967295`; no Unicode normalization is applied, so precomposed and decomposed spellings of a name produce different checksums, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
