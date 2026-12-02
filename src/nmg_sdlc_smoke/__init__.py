@@ -7,6 +7,7 @@ from .greet import greeting_average_word_length as greeting_average_word_length
 from .greet import greeting_base32 as greeting_base32
 from .greet import greeting_base64 as greeting_base64
 from .greet import greeting_base85 as greeting_base85
+from .greet import greeting_binary as greeting_binary
 from .greet import greeting_blake2b as greeting_blake2b
 from .greet import greeting_blake2s as greeting_blake2s
 from .greet import greeting_bytes as greeting_bytes
@@ -108,6 +109,7 @@ __all__ = [
     "greeting_base32",
     "greeting_base64",
     "greeting_base85",
+    "greeting_binary",
     "greeting_blake2b",
     "greeting_blake2s",
     "greeting_bytes",
