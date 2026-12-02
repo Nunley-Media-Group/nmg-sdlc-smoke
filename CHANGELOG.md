@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.107.0] - 2026-12-02
+
+### Changed
+
+- Add greeting_binary library helper (#408)
+
 ## [3.106.0] - 2026-12-01
 
 ### Changed

@@ -27,6 +27,7 @@ from nmg_sdlc_smoke import (
     greeting_base32,
     greeting_base64,
     greeting_base85,
+    greeting_binary,
     greeting_blake2b,
     greeting_blake2s,
     greeting_bytes,
@@ -235,6 +236,7 @@ greeting_html_escaped("<Ada & Bo>")  # "Hello, &lt;Ada &amp; Bo&gt;"
 greeting_json("Ada")  # '"Hello, Ada"'
 greeting_shell_quoted("Ada")  # "'Hello, Ada'"
 greeting_punycode("Zoë")  # "Hello, Zo-34a"
+greeting_binary("Hi")  # "01001000 01100101 01101100 01101100 01101111 00101100 00100000 01001000 01101001"
 greeting_quoted_printable("Zoë")  # "Hello, Zo=C3=AB"
 greeting_rot13("Ada")  # "Uryyb, Nqn"
 greeting_crc32("Ada")  # 2761732226
@@ -313,6 +315,7 @@ greeting_crc_hqx("Ada")  # 30200
 `greeting_json` returns `json.dumps` of the complete greeting (not the name alone), including the `Hello, ` prefix, with default settings, so the result is a JSON string literal with surrounding double quotes in which `"`, `\`, and control characters are escaped and every non-ASCII character becomes a `\uXXXX` escape (for example `Ada` gives `"Hello, Ada"`); decoding it with `json.loads` returns the greeting, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_shell_quoted` returns `shlex.quote` of the complete greeting (not the name alone), including the `Hello, ` prefix, so the result is always wrapped in single quotes, each embedded `'` becomes `'"'"'`, and shell metacharacters such as `$`, `;`, and backticks stay literal (for example `Ada` gives `'Hello, Ada'`); splitting it with `shlex.split` returns the greeting as one argument, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_punycode` returns the Punycode encoding of the complete greeting (not the name alone), including the `Hello, ` prefix, as an ASCII `str`: ASCII characters are kept in order, followed by `-` and the encoded non-ASCII characters (for example `Ada` gives `Hello, Ada-` and `Zoë` gives `Hello, Zo-34a`); decoding it with the `punycode` codec returns the greeting, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+`greeting_binary` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as UTF-8 and returns its bytes as space-separated, zero-padded 8-bit binary octets in a `str` (for example `Hi` gives `01001000 01100101 01101100 01101100 01101111 00101100 00100000 01001000 01101001`); non-ASCII characters produce one octet per UTF-8 byte, no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_quoted_printable` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as UTF-8 and returns its quoted-printable form from `quopri.encodestring` with default options as an ASCII `str`, so `=` and non-ASCII bytes become `=XX` escapes with uppercase hex digits and trailing whitespace is escaped while other printable ASCII is unchanged; no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_crc32` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as UTF-8 and returns its unsigned CRC-32 checksum from `zlib.crc32` as an `int` between `0` and `4294967295`; no Unicode normalization is applied, so precomposed and decomposed spellings of a name produce different checksums, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_adler32` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as UTF-8 and returns its unsigned Adler-32 checksum from `zlib.adler32` as an `int` between `0` and `4294967295`; no Unicode normalization is applied, so precomposed and decomposed spellings of a name produce different checksums, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.

@@ -319,6 +319,10 @@ def greeting_punycode(name: str) -> str:
     return greet(name).encode("punycode").decode("ascii")
 
 
+def greeting_binary(name: str) -> str:
+    return " ".join(f"{b:08b}" for b in greet(name).encode("utf-8"))
+
+
 def greeting_quoted_printable(name: str) -> str:
     return quopri.encodestring(greet(name).encode("utf-8")).decode("ascii")
 
