@@ -66,6 +66,7 @@ from .greet import greeting_punctuation_count as greeting_punctuation_count
 from .greet import greeting_punycode as greeting_punycode
 from .greet import greeting_quoted_printable as greeting_quoted_printable
 from .greet import greeting_reversed as greeting_reversed
+from .greet import greeting_reversed_words as greeting_reversed_words
 from .greet import greeting_rot13 as greeting_rot13
 from .greet import greeting_sha1 as greeting_sha1
 from .greet import greeting_sha3_224 as greeting_sha3_224
@@ -167,6 +168,7 @@ __all__ = [
     "greeting_punycode",
     "greeting_quoted_printable",
     "greeting_reversed",
+    "greeting_reversed_words",
     "greeting_rot13",
     "greeting_sha1",
     "greeting_sha3_224",

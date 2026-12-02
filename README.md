@@ -85,6 +85,7 @@ from nmg_sdlc_smoke import (
     greeting_punycode,
     greeting_quoted_printable,
     greeting_reversed,
+    greeting_reversed_words,
     greeting_rot13,
     greeting_sha1,
     greeting_sha224,
@@ -145,6 +146,7 @@ len(greeting_nfd("Chlo\u00e9"))  # 13
 greeting_nfkc("\ufb01ona")  # "Hello, fiona"
 greeting_nfkd("\ufb01ona")  # "Hello, fiona"
 greeting_reversed("Ada")  # "adA ,olleH"
+greeting_reversed_words("Mary Ann")  # "Ann Mary Hello,"
 greeting_slug("Ada Lovelace")  # "hello-ada-lovelace"
 greeting_starts_with_hello("Ada")  # True
 greeting_ends_with_name("Ada")  # True
@@ -270,6 +272,7 @@ greeting_crc_hqx("Ada")  # 30200
 `greeting_nfkc` returns the complete greeting (not the name alone), including the `Hello, ` prefix, in Unicode Normalization Form KC using `unicodedata.normalize("NFKC", ...)`, so compatibility characters are replaced by their standard equivalents (for example `ﬁona` gives `Hello, fiona`, full-width `Ａｄａ` gives `Hello, Ada`, and a no-break space becomes a regular space) and the result is canonically composed (for example `Chloe` plus U+0301 gives `Hello, Chloé`); already-normalized text is unchanged, no case change, whitespace collapsing, or accent stripping is made, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_nfkd` returns the complete greeting (not the name alone), including the `Hello, ` prefix, in Unicode Normalization Form KD using `unicodedata.normalize("NFKD", ...)`, so compatibility characters are replaced by their compatibility equivalents (for example `ﬁona` gives `Hello, fiona`, full-width `Ａda` gives `Hello, Ada`, and `Ada²` gives `Hello, Ada2`) and precomposed characters are decomposed into a base character followed by combining marks (for example `Chloé` gives `Hello, Chloe` plus U+0301, 13 code points); already-normalized text is unchanged, no case change, whitespace collapsing, or accent stripping is made, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_reversed` reverses the complete greeting by Unicode code point (not by grapheme cluster) and uses the same validation as `greet`; it does not change `greet` or CLI output.
+`greeting_reversed_words` splits the complete greeting (not the name alone), including the `Hello,` word, on runs of whitespace and returns its words in reverse order joined by single spaces in a `str` (for example `Mary Ann` gives `Ann Mary Hello,`); characters inside each word keep their order, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_slug` returns a lowercase ASCII slug of the complete greeting (not the name alone): it applies Unicode NFKD normalization and drops combining marks (so `Zoë` gives `hello-zoe`), lowercases, replaces every run of characters other than `a`–`z` and `0`–`9` with a single `-`, and trims leading and trailing `-` (for example `Ada Lovelace` gives `hello-ada-lovelace`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_word_count` counts whitespace-separated words in the complete greeting using Python's `str.split()` semantics and the same validation as `greet`.
 `greeting_words` returns a new `list[str]` of the whitespace-separated words of the complete greeting (not the name alone), using Python's `str.split()` semantics so runs of any whitespace separate words and punctuation stays attached (for example `Ada` gives `['Hello,', 'Ada']`); its length always equals `greeting_word_count`, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.

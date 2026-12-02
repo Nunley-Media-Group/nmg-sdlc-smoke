@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.109.0] - 2026-12-02
+
+### Changed
+
+- Add greeting_reversed_words library helper (#414)
+
 ## [3.108.0] - 2026-12-02
 
 ### Changed

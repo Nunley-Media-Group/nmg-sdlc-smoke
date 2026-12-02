@@ -114,6 +114,10 @@ def greeting_reversed(name: str) -> str:
     return greet(name)[::-1]
 
 
+def greeting_reversed_words(name: str) -> str:
+    return " ".join(reversed(greet(name).split()))
+
+
 def greeting_slug(name: str) -> str:
     decomposed = unicodedata.normalize("NFKD", greet(name))
     ascii_base = "".join(
