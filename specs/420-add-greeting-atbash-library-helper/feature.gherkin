@@ -1,0 +1,39 @@
+**Issue**: #420
+**Date**: 2026-12-02
+**Status**: Approved
+**Author**: NMG
+
+# File: tests/features/add_greeting_atbash_library_helper.feature
+# Generated from: specs/420-add-greeting-atbash-library-helper/requirements.md
+Feature: Return the completed greeting encoded with the Atbash cipher
+
+  @SCN001
+  Scenario: Atbash-encode an ASCII greeting
+    Given the installed nmg_sdlc_smoke package
+    When greeting_atbash is called with Ada and R2-D2
+    Then Ada gives Svool, Zwz and R2-D2 gives Svool, I2-W2
+
+  @SCN002
+  Scenario: Leave non-letters and non-ASCII characters unchanged
+    Given the installed nmg_sdlc_smoke package
+    When greeting_atbash is called with Zo e-diaeresis
+    Then it returns Svool, Al followed by the unchanged e-diaeresis
+
+  @SCN003
+  Scenario: Applying Atbash again restores the greeting
+    Given the names Ada, R2-D2, Zo e-diaeresis, and Mary Ann
+    When the Atbash transform is applied to greeting_atbash of each name
+    Then each result equals greet of the same name
+
+  @SCN004
+  Scenario: Preserve invalid-name behavior
+    Given the invalid names empty, space-tab, None, and 42
+    When greeting_atbash is called with each invalid name
+    Then each call raises ValueError with message name must not be blank
+
+  @SCN005
+  Scenario: Expose and document the helper
+    Given the README Library section
+    When the README Library example runs and prints greeting_atbash of Ada
+    Then it prints Svool, Zwz and greeting_atbash is listed in nmg_sdlc_smoke.__all__ with every prior export
+    And the README documents Atbash of the complete greeting and the inherited invalid-name error
