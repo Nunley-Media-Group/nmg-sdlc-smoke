@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.108.0] - 2026-12-02
+
+### Changed
+
+- Add greeting_octal library helper (#411)
+
 ## [3.107.0] - 2026-12-02
 
 ### Changed
