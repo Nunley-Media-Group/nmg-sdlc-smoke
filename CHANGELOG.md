@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.110.0] - 2026-12-02
+
+### Changed
+
+- Add greeting_rot47 library helper (#417)
+
 ## [3.109.0] - 2026-12-02
 
 ### Changed

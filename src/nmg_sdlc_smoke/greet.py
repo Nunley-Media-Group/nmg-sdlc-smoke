@@ -303,6 +303,13 @@ def greeting_rot13(name: str) -> str:
     return codecs.encode(greet(name), "rot13")
 
 
+def greeting_rot47(name: str) -> str:
+    return "".join(
+        chr(33 + (ord(char) - 33 + 47) % 94) if "!" <= char <= "~" else char
+        for char in greet(name)
+    )
+
+
 def greeting_url_encoded(name: str) -> str:
     return quote(greet(name), safe="")
 
