@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.113.0] - 2026-12-03
+
+### Changed
+
+- Add greeting_without_punctuation library helper (#428)
+
 ## [3.112.0] - 2026-12-03
 
 ### Changed
