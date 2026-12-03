@@ -82,6 +82,7 @@ from nmg_sdlc_smoke import (
     greeting_non_ascii_count,
     greeting_octal,
     greeting_punctuation_count,
+    greeting_without_punctuation,
     greeting_punycode,
     greeting_quoted_printable,
     greeting_reversed,
@@ -215,6 +216,7 @@ greeting_lowercase_count("Ada")  # 6
 greeting_digit_count("R2D2")  # 2
 greeting_space_count("Ada Lovelace")  # 2
 greeting_punctuation_count("O'Brien")  # 2
+greeting_without_punctuation("Ada")  # "Hello Ada"
 greeting_unique_char_count("Ada")  # 9
 greeting_letter_count("Ada")  # 8
 greeting_alnum_count("R2-D2")  # 9
@@ -298,6 +300,7 @@ greeting_uuid5("Ada")  # "088ae7fb-68a3-5967-9be2-ac26c7c30231"
 `greeting_digit_count` counts the ten ASCII digits `0`–`9` in the complete greeting (not the name alone); fullwidth, other-script, and superscript digits are not counted, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_space_count` counts the ASCII space U+0020 in the complete greeting (not the name alone), including the space after `Hello,`; tabs, newlines, no-break spaces, and other Unicode whitespace are not counted, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_punctuation_count` counts the 32 ASCII punctuation characters in Python's `string.punctuation` in the complete greeting (not the name alone), including the comma after `Hello`; non-ASCII punctuation and look-alikes such as `！`, `’`, and `、` are not counted, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+`greeting_without_punctuation` returns the complete greeting (not the name alone), including the `Hello, ` prefix, as a `str` with every one of the 32 ASCII punctuation characters in Python's `string.punctuation` removed and all other characters kept in order (for example `Ada` gives `Hello Ada`); whitespace is kept without collapsing, non-ASCII characters such as `¡`, `—`, and accented letters are kept, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_unique_char_count` counts the distinct Unicode code points in the complete greeting (not the name alone), including the characters of `Hello, `; the count is case-sensitive and applies no Unicode normalization, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_letter_count` counts the characters in the complete greeting (not the name alone) for which `str.isalpha()` is true, including the five letters of `Hello`; non-ASCII letters such as `ë` are counted, while digits, spaces, and punctuation are not, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_alnum_count` counts the characters in the complete greeting (not the name alone) for which `str.isalnum()` is true, including the five letters of `Hello`, so `Ada` gives `8` and `R2-D2` gives `9`; non-ASCII letters such as `ë` and Unicode digits such as U+0663 are counted, while spaces, punctuation, combining marks, and emoji are not, no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
