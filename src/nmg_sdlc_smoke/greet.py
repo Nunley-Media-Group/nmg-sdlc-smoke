@@ -211,6 +211,12 @@ def greeting_without_punctuation(name: str) -> str:
     )
 
 
+def greeting_without_whitespace(name: str) -> str:
+    return "".join(
+        character for character in greet(name) if not character.isspace()
+    )
+
+
 def greeting_unique_char_count(name: str) -> int:
     return len(set(greet(name)))
 

@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.114.0] - 2026-12-03
+
+### Changed
+
+- Add greeting_without_whitespace library helper (#431)
+
 ## [3.113.0] - 2026-12-03
 
 ### Changed
