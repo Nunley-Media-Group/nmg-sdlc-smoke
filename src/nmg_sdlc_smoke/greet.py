@@ -9,6 +9,7 @@ import re
 import shlex
 import string
 import unicodedata
+import uuid
 import zlib
 from collections.abc import Iterable
 from urllib.parse import quote
@@ -352,6 +353,10 @@ def greeting_adler32(name: str) -> int:
 
 def greeting_crc_hqx(name: str) -> int:
     return binascii.crc_hqx(greet(name).encode("utf-8"), 0)
+
+
+def greeting_uuid5(name: str) -> str:
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, greet(name)))
 
 
 def greeting_has_semicolon(name: str) -> bool:

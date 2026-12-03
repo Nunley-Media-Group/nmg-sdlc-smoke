@@ -113,6 +113,7 @@ from nmg_sdlc_smoke import (
     greeting_utf16_length,
     greeting_utf8_length,
     greeting_utf32_length,
+    greeting_uuid5,
     greeting_vowel_count,
     greeting_word_count,
     greeting_word_frequency,
@@ -248,6 +249,7 @@ greeting_rot47("Ada")  # "w6==@[ p52"
 greeting_crc32("Ada")  # 2761732226
 greeting_adler32("Ada")  # 312279879
 greeting_crc_hqx("Ada")  # 30200
+greeting_uuid5("Ada")  # "088ae7fb-68a3-5967-9be2-ac26c7c30231"
 ```
 
 `greet` rejects blank, whitespace-only, and non-string names with `ValueError("name must not be blank")`.
@@ -329,6 +331,7 @@ greeting_crc_hqx("Ada")  # 30200
 `greeting_crc32` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as UTF-8 and returns its unsigned CRC-32 checksum from `zlib.crc32` as an `int` between `0` and `4294967295`; no Unicode normalization is applied, so precomposed and decomposed spellings of a name produce different checksums, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_adler32` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as UTF-8 and returns its unsigned Adler-32 checksum from `zlib.adler32` as an `int` between `0` and `4294967295`; no Unicode normalization is applied, so precomposed and decomposed spellings of a name produce different checksums, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_crc_hqx` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as UTF-8 and returns its 16-bit CRC-CCITT (XMODEM, initial value 0) checksum from `binascii.crc_hqx` as an `int` between `0` and `65535`; no Unicode normalization is applied, so precomposed and decomposed spellings of a name produce different checksums, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+`greeting_uuid5` returns the version-5 UUID of the complete greeting (not the name alone), including the `Hello, ` prefix, in the URL namespace (`uuid.NAMESPACE_URL`) as a lowercase hyphenated 36-character `str`, so the same name always gives the same UUID and different names give different UUIDs; no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_has_semicolon` checks for a literal `;` in the complete greeting and uses the same name validation as `greet`.
 `greeting_has_colon` checks for a literal `:` in the complete greeting and uses the same invalid-name validation as `greet`.
 `greeting_has_dollar` checks for a literal `$` in the complete greeting (not the fullwidth `＄`) and inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
