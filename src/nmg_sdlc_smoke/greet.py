@@ -174,6 +174,10 @@ def greeting_vowel_count(name: str) -> int:
     return sum(character in "aeiouAEIOU" for character in greet(name))
 
 
+def greeting_without_vowels(name: str) -> str:
+    return "".join(character for character in greet(name) if character not in "aeiouAEIOU")
+
+
 def greeting_consonant_count(name: str) -> int:
     return sum(
         character in "bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ"
