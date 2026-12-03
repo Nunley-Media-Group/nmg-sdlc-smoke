@@ -97,6 +97,7 @@ from .greet import greeting_utf16_length as greeting_utf16_length
 from .greet import greeting_utf32_length as greeting_utf32_length
 from .greet import greeting_uuid5 as greeting_uuid5
 from .greet import greeting_vowel_count as greeting_vowel_count
+from .greet import greeting_without_punctuation as greeting_without_punctuation
 from .greet import greeting_without_vowels as greeting_without_vowels
 from .greet import greeting_word_count as greeting_word_count
 from .greet import greeting_word_frequency as greeting_word_frequency
@@ -202,6 +203,7 @@ __all__ = [
     "greeting_utf32_length",
     "greeting_uuid5",
     "greeting_vowel_count",
+    "greeting_without_punctuation",
     "greeting_without_vowels",
     "greeting_word_count",
     "greeting_word_frequency",
