@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.111.0] - 2026-12-03
+
+### Changed
+
+- Add greeting_uuid5 library helper (#422)
+
 ## [3.110.0] - 2026-12-02
 
 ### Changed
