@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.115.0] - 2026-12-04
+
+### Changed
+
+- Add greeting_snake_case library helper (#435)
+
 ## [3.114.0] - 2026-12-03
 
 ### Changed
