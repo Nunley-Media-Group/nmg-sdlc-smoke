@@ -131,6 +131,11 @@ def greeting_snake_case(name: str) -> str:
     return greeting_slug(name).replace("-", "_")
 
 
+def greeting_camel_case(name: str) -> str:
+    first, *rest = greeting_snake_case(name).split("_")
+    return first + "".join(part[0].upper() + part[1:] for part in rest)
+
+
 def greeting_word_count(name: str) -> int:
     return len(greet(name).split())
 
