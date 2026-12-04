@@ -142,6 +142,10 @@ def greeting_pascal_case(name: str) -> str:
     )
 
 
+def greeting_constant_case(name: str) -> str:
+    return greeting_snake_case(name).upper()
+
+
 def greeting_word_count(name: str) -> int:
     return len(greet(name).split())
 
