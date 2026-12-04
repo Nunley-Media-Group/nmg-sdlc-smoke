@@ -63,6 +63,7 @@ from .greet import greeting_nfkc as greeting_nfkc
 from .greet import greeting_nfkd as greeting_nfkd
 from .greet import greeting_non_ascii_count as greeting_non_ascii_count
 from .greet import greeting_octal as greeting_octal
+from .greet import greeting_pascal_case as greeting_pascal_case
 from .greet import greeting_punctuation_count as greeting_punctuation_count
 from .greet import greeting_punycode as greeting_punycode
 from .greet import greeting_quoted_printable as greeting_quoted_printable
@@ -172,6 +173,7 @@ __all__ = [
     "greeting_nfkd",
     "greeting_non_ascii_count",
     "greeting_octal",
+    "greeting_pascal_case",
     "greeting_punctuation_count",
     "greeting_punycode",
     "greeting_quoted_printable",
