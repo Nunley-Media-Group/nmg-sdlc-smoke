@@ -105,6 +105,7 @@ from nmg_sdlc_smoke import (
     greeting_shortest_word,
     greeting_slug,
     greeting_snake_case,
+    greeting_camel_case,
     greeting_space_count,
     greeting_starts_with_hello,
     greeting_swapcase,
@@ -155,6 +156,7 @@ greeting_reversed("Ada")  # "adA ,olleH"
 greeting_reversed_words("Mary Ann")  # "Ann Mary Hello,"
 greeting_slug("Ada Lovelace")  # "hello-ada-lovelace"
 greeting_snake_case("Ada Lovelace")  # "hello_ada_lovelace"
+greeting_camel_case("Ada Lovelace")  # "helloAdaLovelace"
 greeting_starts_with_hello("Ada")  # True
 greeting_ends_with_name("Ada")  # True
 greeting_has_apostrophe("O'Brien")  # True
@@ -287,6 +289,7 @@ greeting_uuid5("Ada")  # "088ae7fb-68a3-5967-9be2-ac26c7c30231"
 `greeting_reversed_words` splits the complete greeting (not the name alone), including the `Hello,` word, on runs of whitespace and returns its words in reverse order joined by single spaces in a `str` (for example `Mary Ann` gives `Ann Mary Hello,`); characters inside each word keep their order, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_slug` returns a lowercase ASCII slug of the complete greeting (not the name alone): it applies Unicode NFKD normalization and drops combining marks (so `Zoë` gives `hello-zoe`), lowercases, replaces every run of characters other than `a`–`z` and `0`–`9` with a single `-`, and trims leading and trailing `-` (for example `Ada Lovelace` gives `hello-ada-lovelace`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_snake_case` returns the complete greeting (not the name alone) as a lowercase ASCII snake_case `str`: it applies the same normalization as `greeting_slug` but uses `_` as the separator, so it applies Unicode NFKD normalization and drops combining marks (so `Zoë` gives `hello_zoe`), lowercases, replaces every run of characters other than `a`–`z` and `0`–`9` with a single `_`, and trims leading and trailing `_` (for example `Ada Lovelace` gives `hello_ada_lovelace`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+`greeting_camel_case` returns the complete greeting (not the name alone) as a lowerCamelCase ASCII `str`: it splits the `greeting_snake_case` result on `_`, keeps the first part, uppercases the first character of each later part, and joins the parts with no separator, so it inherits the same normalization (for example `Ada Lovelace` gives `helloAdaLovelace`, `Zoë` gives `helloZoe`, and `R2-D2` gives `helloR2D2`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_word_count` counts whitespace-separated words in the complete greeting using Python's `str.split()` semantics and the same validation as `greet`.
 `greeting_words` returns a new `list[str]` of the whitespace-separated words of the complete greeting (not the name alone), using Python's `str.split()` semantics so runs of any whitespace separate words and punctuation stays attached (for example `Ada` gives `['Hello,', 'Ada']`); its length always equals `greeting_word_count`, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_word_lengths` returns a new `list[int]` with the length in Unicode code points of each whitespace-separated word of the complete greeting (not the name alone), in order, using the same `str.split()` words as `greeting_words` so runs of any whitespace separate words, no empty words appear, and punctuation stays attached (for example `Ada` gives `[6, 3]`); no Unicode normalization is applied, its length always equals `greeting_word_count`, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
