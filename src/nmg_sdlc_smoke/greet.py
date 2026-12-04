@@ -127,6 +127,10 @@ def greeting_slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", ascii_base.lower()).strip("-")
 
 
+def greeting_snake_case(name: str) -> str:
+    return greeting_slug(name).replace("-", "_")
+
+
 def greeting_word_count(name: str) -> int:
     return len(greet(name).split())
 
