@@ -136,6 +136,12 @@ def greeting_camel_case(name: str) -> str:
     return first + "".join(part[0].upper() + part[1:] for part in rest)
 
 
+def greeting_pascal_case(name: str) -> str:
+    return "".join(
+        part[0].upper() + part[1:] for part in greeting_snake_case(name).split("_")
+    )
+
+
 def greeting_word_count(name: str) -> int:
     return len(greet(name).split())
 
