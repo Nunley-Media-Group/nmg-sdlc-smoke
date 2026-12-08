@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.122.0] - 2026-12-08
+
+### Changed
+
+- Add greeting_cobol_case library helper (#456)
+
 ## [3.121.0] - 2026-12-08
 
 ### Changed
