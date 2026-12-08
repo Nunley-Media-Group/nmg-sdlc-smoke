@@ -160,6 +160,10 @@ def greeting_path_case(name: str) -> str:
     return greeting_snake_case(name).replace("_", "/")
 
 
+def greeting_cobol_case(name: str) -> str:
+    return greeting_snake_case(name).upper().replace("_", "-")
+
+
 def greeting_word_count(name: str) -> int:
     return len(greet(name).split())
 

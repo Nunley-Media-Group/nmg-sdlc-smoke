@@ -15,6 +15,7 @@ from .greet import greeting_camel_case as greeting_camel_case
 from .greet import greeting_capitalize as greeting_capitalize
 from .greet import greeting_casefold as greeting_casefold
 from .greet import greeting_char_frequency as greeting_char_frequency
+from .greet import greeting_cobol_case as greeting_cobol_case
 from .greet import greeting_codepoints as greeting_codepoints
 from .greet import greeting_consonant_count as greeting_consonant_count
 from .greet import greeting_constant_case as greeting_constant_case
@@ -131,6 +132,7 @@ __all__ = [
     "greeting_capitalize",
     "greeting_casefold",
     "greeting_char_frequency",
+    "greeting_cobol_case",
     "greeting_codepoints",
     "greeting_consonant_count",
     "greeting_constant_case",
