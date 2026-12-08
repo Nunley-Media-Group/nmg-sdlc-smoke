@@ -111,6 +111,7 @@ from nmg_sdlc_smoke import (
     greeting_train_case,
     greeting_dot_case,
     greeting_path_case,
+    greeting_cobol_case,
     greeting_space_count,
     greeting_starts_with_hello,
     greeting_swapcase,
@@ -167,6 +168,7 @@ greeting_constant_case("Ada Lovelace")  # "HELLO_ADA_LOVELACE"
 greeting_train_case("Ada Lovelace")  # "Hello-Ada-Lovelace"
 greeting_dot_case("Ada Lovelace")  # "hello.ada.lovelace"
 greeting_path_case("Ada Lovelace")  # "hello/ada/lovelace"
+greeting_cobol_case("Ada Lovelace")  # "HELLO-ADA-LOVELACE"
 greeting_starts_with_hello("Ada")  # True
 greeting_ends_with_name("Ada")  # True
 greeting_has_apostrophe("O'Brien")  # True
@@ -305,6 +307,7 @@ greeting_uuid5("Ada")  # "088ae7fb-68a3-5967-9be2-ac26c7c30231"
 `greeting_train_case` returns the complete greeting (not the name alone) as a Train-Case ASCII `str`: it capitalizes the first character of each word of the `greeting_snake_case` result and joins the words with hyphens, so it inherits the same normalization (for example `Ada Lovelace` gives `Hello-Ada-Lovelace`, `Zoë` gives `Hello-Zoe`, and `R2-D2` gives `Hello-R2-D2`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_dot_case` returns the complete greeting (not the name alone) as a dot.case ASCII `str`: it joins the words of the `greeting_snake_case` result with dots, so it inherits the same normalization (for example `Ada Lovelace` gives `hello.ada.lovelace`, `Zoë` gives `hello.zoe`, and `R2-D2` gives `hello.r2.d2`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_path_case` returns the complete greeting (not the name alone) as a path/case ASCII `str`: it joins the words of the `greeting_snake_case` result with `/`, so it inherits the same normalization (for example `Ada Lovelace` gives `hello/ada/lovelace`, `Zoë` gives `hello/zoe`, and `R2-D2` gives `hello/r2/d2`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+`greeting_cobol_case` returns the complete greeting (not the name alone) as a COBOL-CASE ASCII `str`: it joins the uppercased words of the `greeting_snake_case` result with `-`, so it inherits the same normalization (for example `Ada Lovelace` gives `HELLO-ADA-LOVELACE`, `Zoë` gives `HELLO-ZOE`, and `R2-D2` gives `HELLO-R2-D2`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_word_count` counts whitespace-separated words in the complete greeting using Python's `str.split()` semantics and the same validation as `greet`.
 `greeting_words` returns a new `list[str]` of the whitespace-separated words of the complete greeting (not the name alone), using Python's `str.split()` semantics so runs of any whitespace separate words and punctuation stays attached (for example `Ada` gives `['Hello,', 'Ada']`); its length always equals `greeting_word_count`, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_word_lengths` returns a new `list[int]` with the length in Unicode code points of each whitespace-separated word of the complete greeting (not the name alone), in order, using the same `str.split()` words as `greeting_words` so runs of any whitespace separate words, no empty words appear, and punctuation stays attached (for example `Ada` gives `[6, 3]`); no Unicode normalization is applied, its length always equals `greeting_word_count`, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
