@@ -146,6 +146,12 @@ def greeting_constant_case(name: str) -> str:
     return greeting_snake_case(name).upper()
 
 
+def greeting_train_case(name: str) -> str:
+    return "-".join(
+        part[0].upper() + part[1:] for part in greeting_snake_case(name).split("_")
+    )
+
+
 def greeting_word_count(name: str) -> int:
     return len(greet(name).split())
 

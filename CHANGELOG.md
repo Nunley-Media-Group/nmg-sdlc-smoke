@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.119.0] - 2026-12-08
+
+### Changed
+
+- Add greeting_train_case library helper (#447)
+
 ## [3.118.0] - 2026-12-04
 
 ### Changed
