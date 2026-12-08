@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.121.0] - 2026-12-08
+
+### Changed
+
+- Add greeting_path_case library helper (#453)
+
 ## [3.120.0] - 2026-12-08
 
 ### Changed
