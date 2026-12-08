@@ -156,6 +156,10 @@ def greeting_dot_case(name: str) -> str:
     return greeting_snake_case(name).replace("_", ".")
 
 
+def greeting_path_case(name: str) -> str:
+    return greeting_snake_case(name).replace("_", "/")
+
+
 def greeting_word_count(name: str) -> int:
     return len(greet(name).split())
 
