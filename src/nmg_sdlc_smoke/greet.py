@@ -152,6 +152,10 @@ def greeting_train_case(name: str) -> str:
     )
 
 
+def greeting_dot_case(name: str) -> str:
+    return greeting_snake_case(name).replace("_", ".")
+
+
 def greeting_word_count(name: str) -> int:
     return len(greet(name).split())
 

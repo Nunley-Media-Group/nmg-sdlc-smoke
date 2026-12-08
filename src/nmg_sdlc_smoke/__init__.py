@@ -21,6 +21,7 @@ from .greet import greeting_constant_case as greeting_constant_case
 from .greet import greeting_crc32 as greeting_crc32
 from .greet import greeting_crc_hqx as greeting_crc_hqx
 from .greet import greeting_digit_count as greeting_digit_count
+from .greet import greeting_dot_case as greeting_dot_case
 from .greet import greeting_ends_with_exclamation as greeting_ends_with_exclamation
 from .greet import greeting_ends_with_name as greeting_ends_with_name
 from .greet import greeting_first_word as greeting_first_word
@@ -135,6 +136,7 @@ __all__ = [
     "greeting_crc32",
     "greeting_crc_hqx",
     "greeting_digit_count",
+    "greeting_dot_case",
     "greeting_ends_with_exclamation",
     "greeting_ends_with_name",
     "greeting_first_word",
