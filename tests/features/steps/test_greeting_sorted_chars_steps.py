@@ -198,7 +198,7 @@ def sorted_chars_duplicate_results(context: dict[str, object]) -> None:
 def sorted_chars_non_ascii_results(context: dict[str, object]) -> None:
     precomposed, decomposed = context["results"]
     assert precomposed == " ,HZelloo\N{LATIN SMALL LETTER E WITH DIAERESIS}"
-    assert decomposed == " ,HZeello\N{COMBINING DIAERESIS}"
+    assert decomposed == " ,HZeelloo\N{COMBINING DIAERESIS}"
 
 
 @then("the two results are not equal")
