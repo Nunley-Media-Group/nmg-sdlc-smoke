@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.124.0] - 2026-12-09
+
+### Changed
+
+- Add greeting_trigrams library helper (#462)
+
 ## [3.123.0] - 2026-12-09
 
 ### Changed

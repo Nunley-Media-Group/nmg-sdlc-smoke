@@ -96,6 +96,7 @@ from .greet import greeting_starts_with_hello as greeting_starts_with_hello
 from .greet import greeting_swapcase as greeting_swapcase
 from .greet import greeting_titlecase as greeting_titlecase
 from .greet import greeting_train_case as greeting_train_case
+from .greet import greeting_trigrams as greeting_trigrams
 from .greet import greeting_unicode_names as greeting_unicode_names
 from .greet import greeting_unique_char_count as greeting_unique_char_count
 from .greet import greeting_uppercase as greeting_uppercase
@@ -212,6 +213,7 @@ __all__ = [
     "greeting_swapcase",
     "greeting_titlecase",
     "greeting_train_case",
+    "greeting_trigrams",
     "greeting_unicode_names",
     "greeting_unique_char_count",
     "greeting_uppercase",

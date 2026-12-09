@@ -39,6 +39,10 @@ def greeting_bigrams(name: str) -> list[str]:
     greeting = greet(name)
     return [greeting[i : i + 2] for i in range(len(greeting) - 1)]
 
+def greeting_trigrams(name: str) -> list[str]:
+    greeting = greet(name)
+    return [greeting[i : i + 3] for i in range(len(greeting) - 2)]
+
 def greeting_unicode_names(name: str) -> list[str]:
     return [unicodedata.name(ch, f"U+{ord(ch):04X}") for ch in greet(name)]
 
