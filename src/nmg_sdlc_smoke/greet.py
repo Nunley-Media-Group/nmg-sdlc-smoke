@@ -90,6 +90,18 @@ def greeting_swapcase(name: str) -> str:
     return greet(name).swapcase()
 
 
+def greeting_alternating_case(name: str) -> str:
+    chars = []
+    letter_index = 0
+    for ch in greet(name):
+        if ch.isalpha():
+            chars.append(ch.upper() if letter_index % 2 else ch.lower())
+            letter_index += 1
+        else:
+            chars.append(ch)
+    return "".join(chars)
+
+
 def greeting_titlecase(name: str) -> str:
     return greet(name).title()
 
