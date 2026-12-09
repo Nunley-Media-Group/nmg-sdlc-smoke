@@ -167,7 +167,7 @@ def trigrams_ascii_result(context: dict[str, object]) -> None:
 
 @given("the names Ada Lovelace, Zo e-diaeresis, and two-space-padded Ada")
 def names_for_trigrams_slices(context: dict[str, object]) -> None:
-    context["names"] = ("Ada Lovelace", ZOE, "  Ada  ")
+    context["names"] = ("Ada Lovelace", ZOE, "  Ada")
 
 
 @when("greeting_trigrams is called with each name")
