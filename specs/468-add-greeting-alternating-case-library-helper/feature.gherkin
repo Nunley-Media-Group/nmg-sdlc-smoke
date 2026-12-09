@@ -1,0 +1,40 @@
+**Issue**: #468
+**Date**: 2026-12-09
+**Status**: Approved
+**Author**: NMG
+
+# File: tests/features/add_greeting_alternating_case_library_helper.feature
+# Generated from: specs/468-add-greeting-alternating-case-library-helper/requirements.md
+Feature: Return the completed greeting with alternating letter case
+
+  @SCN001
+  Scenario: Alternating case of an ASCII greeting
+    Given the installed nmg_sdlc_smoke package
+    When greeting_alternating_case is called with Ada
+    Then it returns the str HeLlO, aDa
+
+  @SCN002
+  Scenario: Input case ignored and non-letters skipped
+    Given the names ADA, Ada Lovelace, and x2y
+    When greeting_alternating_case is called with each name
+    Then the results are HeLlO, aDa and HeLlO, aDa LoVeLaCe and HeLlO, x2Y respectively
+
+  @SCN003
+  Scenario: Non-ASCII letters and combining marks without normalization
+    Given the names Zo precomposed-e-diaeresis and Zoe combining-diaeresis
+    When greeting_alternating_case is called with each name
+    Then the precomposed letter takes part in the alternation
+    And the combining mark is unchanged and does not advance the alternation
+
+  @SCN004
+  Scenario: Preserve invalid-name behavior
+    Given the invalid names empty, space-tab, None, and 42
+    When greeting_alternating_case is called with each invalid name
+    Then each call raises ValueError with message name must not be blank
+
+  @SCN005
+  Scenario: Expose and document the helper
+    Given the README Library section
+    When the README Library example runs and prints greeting_alternating_case of Ada
+    Then it prints HeLlO, aDa and greeting_alternating_case is listed in nmg_sdlc_smoke.__all__ with every prior export
+    And the README documents the letters-only alternation rule, the lack of normalization, and the inherited invalid-name error
