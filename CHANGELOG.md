@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.127.0] - 2026-12-09
+
+### Changed
+
+- Add greeting_sorted_chars library helper (#473)
+
 ## [3.126.0] - 2026-12-09
 
 ### Changed
