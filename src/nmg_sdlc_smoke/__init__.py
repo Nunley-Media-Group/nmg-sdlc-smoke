@@ -94,6 +94,7 @@ from .greet import greeting_shake_256 as greeting_shake_256
 from .greet import greeting_shell_quoted as greeting_shell_quoted
 from .greet import greeting_shortest_word as greeting_shortest_word
 from .greet import greeting_slug as greeting_slug
+from .greet import greeting_smoke_mxglcl4a as greeting_smoke_mxglcl4a
 from .greet import greeting_snake_case as greeting_snake_case
 from .greet import greeting_sorted_chars as greeting_sorted_chars
 from .greet import greeting_space_count as greeting_space_count
@@ -216,6 +217,7 @@ __all__ = [
     "greeting_shell_quoted",
     "greeting_shortest_word",
     "greeting_slug",
+    "greeting_smoke_mxglcl4a",
     "greeting_snake_case",
     "greeting_sorted_chars",
     "greeting_space_count",
