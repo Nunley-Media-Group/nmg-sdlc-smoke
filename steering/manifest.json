@@ -81,5 +81,60 @@
     }
   ],
   "extensions": [],
-  "validations": []
+  "validations": [
+    {
+      "id": "repository.tests",
+      "provider": "builtin.command",
+      "required": true,
+      "when": {
+        "kind": "always"
+      },
+      "config": {
+        "program": "python3",
+        "args": [
+          "-m",
+          "pytest",
+          "-q"
+        ],
+        "cwd": ".",
+        "env": [
+          "CI"
+        ]
+      },
+      "heavy": false
+    },
+    {
+      "id": "repository.lint",
+      "provider": "builtin.command",
+      "required": true,
+      "when": {
+        "kind": "always"
+      },
+      "config": {
+        "program": "ruff",
+        "args": [
+          "check",
+          "."
+        ],
+        "cwd": ".",
+        "env": [
+          "CI"
+        ]
+      }
+    }
+  ],
+  "worktree": {
+    "setup": {
+      "program": "python3",
+      "args": [
+        "-m",
+        "pip",
+        "install",
+        "-q",
+        "-e",
+        ".[dev]"
+      ],
+      "cwd": "."
+    }
+  }
 }
