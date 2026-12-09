@@ -93,6 +93,7 @@ from .greet import greeting_shell_quoted as greeting_shell_quoted
 from .greet import greeting_shortest_word as greeting_shortest_word
 from .greet import greeting_slug as greeting_slug
 from .greet import greeting_snake_case as greeting_snake_case
+from .greet import greeting_sorted_chars as greeting_sorted_chars
 from .greet import greeting_space_count as greeting_space_count
 from .greet import greeting_starts_with_hello as greeting_starts_with_hello
 from .greet import greeting_swapcase as greeting_swapcase
@@ -212,6 +213,7 @@ __all__ = [
     "greeting_shortest_word",
     "greeting_slug",
     "greeting_snake_case",
+    "greeting_sorted_chars",
     "greeting_space_count",
     "greeting_starts_with_hello",
     "greeting_swapcase",
