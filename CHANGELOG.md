@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.129.0] - 2026-12-09
+
+### Changed
+
+- Add greeting_nato library helper (#479)
+
 ## [3.128.0] - 2026-12-09
 
 ### Changed

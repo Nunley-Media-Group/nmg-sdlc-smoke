@@ -64,6 +64,7 @@ from .greet import greeting_lowercase as greeting_lowercase
 from .greet import greeting_lowercase_count as greeting_lowercase_count
 from .greet import greeting_md5 as greeting_md5
 from .greet import greeting_morse as greeting_morse
+from .greet import greeting_nato as greeting_nato
 from .greet import greeting_nfc as greeting_nfc
 from .greet import greeting_nfd as greeting_nfd
 from .greet import greeting_nfkc as greeting_nfkc
@@ -185,6 +186,7 @@ __all__ = [
     "greeting_lowercase_count",
     "greeting_md5",
     "greeting_morse",
+    "greeting_nato",
     "greeting_nfc",
     "greeting_nfd",
     "greeting_nfkc",
