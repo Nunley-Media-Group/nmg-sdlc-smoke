@@ -390,6 +390,37 @@ def greeting_rot47(name: str) -> str:
     )
 
 
+_MORSE_CODES = {
+    "A": ".-", "B": "-...", "C": "-.-.", "D": "-..", "E": ".", "F": "..-.",
+    "G": "--.", "H": "....", "I": "..", "J": ".---", "K": "-.-", "L": ".-..",
+    "M": "--", "N": "-.", "O": "---", "P": ".--.", "Q": "--.-", "R": ".-.",
+    "S": "...", "T": "-", "U": "..-", "V": "...-", "W": ".--", "X": "-..-",
+    "Y": "-.--", "Z": "--..",
+    "0": "-----", "1": ".----", "2": "..---", "3": "...--", "4": "....-",
+    "5": ".....", "6": "-....", "7": "--...", "8": "---..", "9": "----.",
+    ".": ".-.-.-", ",": "--..--", "?": "..--..", "'": ".----.", "!": "-.-.--",
+    "/": "-..-.", "(": "-.--.", ")": "-.--.-", "&": ".-...", ":": "---...",
+    ";": "-.-.-.", "=": "-...-", "+": ".-.-.", "-": "-....-", "_": "..--.-",
+    '"': ".-..-.", "$": "...-..-", "@": ".--.-.",
+}
+
+
+def greeting_morse(name: str) -> str:
+    greeting = greet(name)
+    try:
+        return " / ".join(
+            " ".join(
+                _MORSE_CODES[char.upper() if char.isascii() else char]
+                for char in word
+            )
+            for word in greeting.split()
+        )
+    except KeyError:
+        raise ValueError(
+            "greeting contains characters without Morse code"
+        ) from None
+
+
 def greeting_url_encoded(name: str) -> str:
     return quote(greet(name), safe="")
 

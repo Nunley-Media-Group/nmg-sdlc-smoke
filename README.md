@@ -79,6 +79,7 @@ from nmg_sdlc_smoke import (
     greeting_lowercase,
     greeting_lowercase_count,
     greeting_md5,
+    greeting_morse,
     greeting_nfc,
     greeting_nfd,
     greeting_nfkc,
@@ -278,6 +279,7 @@ greeting_octal("Hi")  # "110 145 154 154 157 054 040 110 151"
 greeting_quoted_printable("Zoë")  # "Hello, Zo=C3=AB"
 greeting_rot13("Ada")  # "Uryyb, Nqn"
 greeting_rot47("Ada")  # "w6==@[ p52"
+greeting_morse("Ada")  # ".... . .-.. .-.. --- --..-- / .- -.. .-"
 greeting_crc32("Ada")  # 2761732226
 greeting_adler32("Ada")  # 312279879
 greeting_crc_hqx("Ada")  # 30200
@@ -370,6 +372,7 @@ greeting_uuid5("Ada")  # "088ae7fb-68a3-5967-9be2-ac26c7c30231"
 `greeting_ascii85` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as UTF-8 and returns its Ascii85 encoding from `base64.a85encode` with default arguments as a `str`, with no `<~ ~>` delimiters, no `y` folding of spaces, and no line wrapping; no Unicode normalization is applied, so precomposed and decomposed spellings of a name produce different results, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_rot13` applies ROT13 to the complete greeting (not the name alone), rotating only the ASCII letters `A`–`Z` and `a`–`z` by 13 places within their case and leaving every other character, including non-ASCII letters, unchanged; applying ROT13 again restores the greeting, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_rot47` applies ROT47 to the complete greeting (not the name alone), rotating every character from `!` through `~` (code points 33–126) by 47 places within that range, so letters, digits, and punctuation all change, and leaving every other character, including the space and non-ASCII characters, unchanged; applying ROT47 again restores the greeting, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+`greeting_morse` encodes the complete greeting (not the name alone), including the `Hello, ` prefix, as International Morse code (for example `Ada` gives `.... . .-.. .-.. --- --..-- / .- -.. .-`): ASCII letters are matched case-insensitively, together with the digits `0`–`9` and the punctuation `. , ? ' ! / ( ) & : ; = + - _ " $ @`; codes within a word are separated by one space and words (runs of whitespace) by ` / `; any other character, including non-ASCII letters, raises `ValueError("greeting contains characters without Morse code")`, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_url_encoded` percent-encodes the complete greeting (not the name alone) as UTF-8 with uppercase hex digits, leaving only `A`–`Z`, `a`–`z`, `0`–`9`, `-`, `.`, `_`, and `~` unencoded (so a space becomes `%20` and `/` becomes `%2F`); `urllib.parse.unquote` restores the greeting, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_html_escaped` escapes the complete greeting (not the name alone), including the `Hello, ` prefix, with `html.escape` and its default `quote=True`, so `&`, `<`, `>`, `"`, and `'` become `&amp;`, `&lt;`, `&gt;`, `&quot;`, and `&#x27;` while every other character, including non-ASCII, is unchanged; it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_json` returns `json.dumps` of the complete greeting (not the name alone), including the `Hello, ` prefix, with default settings, so the result is a JSON string literal with surrounding double quotes in which `"`, `\`, and control characters are escaped and every non-ASCII character becomes a `\uXXXX` escape (for example `Ada` gives `"Hello, Ada"`); decoding it with `json.loads` returns the greeting, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
