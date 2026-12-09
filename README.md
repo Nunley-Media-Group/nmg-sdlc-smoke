@@ -21,6 +21,7 @@ from nmg_sdlc_smoke import (
     greet_many,
     greeting_adler32,
     greeting_alnum_count,
+    greeting_alternating_case,
     greeting_ascii85,
     greeting_ascii_count,
     greeting_average_word_length,
@@ -156,6 +157,7 @@ greeting_is_title("Ada")  # True
 greeting_is_title("ada")  # False
 greeting_casefold("Straße")  # "hello, strasse"
 greeting_swapcase("Ada")  # "hELLO, aDA"
+greeting_alternating_case("Ada")  # "hElLo, AdA"
 greeting_titlecase("ada lovelace")  # "Hello, Ada Lovelace"
 greeting_capitalize("Ada Lovelace")  # "Hello, ada lovelace"
 greeting_uppercase("Ada")  # "HELLO, ADA"
@@ -298,6 +300,7 @@ greeting_uuid5("Ada")  # "088ae7fb-68a3-5967-9be2-ac26c7c30231"
 
 `greeting_utf32_length` returns the number of UTF-32 code units in the complete greeting (not the name alone), including the `Hello, ` prefix and excluding any byte-order mark, so every code point, including a character outside the Basic Multilingual Plane, counts as one unit (for example `Ada` gives `10` and `😀` gives `8`); no Unicode normalization is applied, so precomposed and decomposed spellings of a name can produce different lengths, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_swapcase` returns `str.swapcase()` of the complete greeting (not the name alone), including the `Hello, ` prefix, so uppercase characters become lowercase, lowercase characters become uppercase, and uncased characters are unchanged (for example `Ada` gives `hELLO, aDA`); no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+`greeting_alternating_case` returns the complete greeting (not the name alone), including the `Hello, ` prefix, with its letters in alternating case: the first character for which `str.isalpha()` is true is lowercased, the second uppercased, and so on, while spaces, punctuation, digits, and combining marks are copied unchanged and do not advance the alternation (for example `Ada` gives `hElLo, AdA` and `R2-D2` gives `hElLo, R2-d2`); uncased letters such as `李` still advance the alternation, no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_titlecase` returns `str.title()` of the complete greeting (not the name alone), including the `Hello, ` prefix, so each run of letters starts with an uppercase character followed by lowercase characters, and a letter after a digit or apostrophe also starts a new run (for example `ada lovelace` gives `Hello, Ada Lovelace` and `o'brien` gives `Hello, O'Brien`); it matches `nmg-smoke --titlecase` output without the trailing newline, applies no Unicode normalization, and inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_capitalize` returns `str.capitalize()` of the complete greeting (not the name alone), including the `Hello, ` prefix, so the first character stays uppercase and every other cased character becomes lowercase while uncased characters are unchanged (for example `Ada Lovelace` gives `Hello, ada lovelace`); no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_uppercase` returns `str.upper()` of the complete greeting (not the name alone), including the `Hello, ` prefix, using full Unicode upper-casing so a character such as `ß` expands to `SS` while uncased characters are unchanged (for example `Ada` gives `HELLO, ADA`); it matches `nmg-smoke --uppercase` output without the trailing newline, applies no Unicode normalization, and inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
