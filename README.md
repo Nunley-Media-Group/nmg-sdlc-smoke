@@ -27,6 +27,7 @@ from nmg_sdlc_smoke import (
     greeting_base32,
     greeting_base64,
     greeting_base85,
+    greeting_bigrams,
     greeting_binary,
     greeting_blake2b,
     greeting_blake2s,
@@ -138,6 +139,7 @@ greet_many(["Ada", "Bob"])  # ["Hello, Ada", "Hello, Bob"]
 greeting_length("Ada")  # 10
 greeting_bytes("Ada")  # 10
 greeting_codepoints("Ada")  # [72, 101, 108, 108, 111, 44, 32, 65, 100, 97]
+greeting_bigrams("Ada")  # ["He", "el", "ll", "lo", "o,", ", ", " A", "Ad", "da"]
 greeting_unicode_names("Ada")[-1]  # 'LATIN SMALL LETTER A'
 greeting_char_frequency("Ada")  # {"H": 1, "e": 1, "l": 2, "o": 1, ",": 1, " ": 1, "A": 1, "d": 1, "a": 1}
 greeting_utf16_length("Ada")  # 10
@@ -279,6 +281,7 @@ greeting_uuid5("Ada")  # "088ae7fb-68a3-5967-9be2-ac26c7c30231"
 `greeting_is_title` returns `str.istitle()` of the complete greeting (not the name alone), including the `Hello, ` prefix, so it is `True` when every cased word starts with an uppercase character followed only by lowercase characters (for example `Ada`, `Ada Lovelace`, or `O'Neil`) and `False` otherwise (for example `ada`, `ADA`, or `McAdam`); no case conversion or Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_casefold` applies Unicode casefolding to the complete greeting and uses the same validation as `greet`; it does not change `greet` or CLI output.
 `greeting_codepoints` returns a new `list[int]` of `ord()` values for each character of the complete greeting (not the name alone), including the `Hello, ` prefix, so a character outside the Basic Multilingual Plane contributes exactly one code point (for example `Ada` gives `[72, 101, 108, 108, 111, 44, 32, 65, 100, 97]`); no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+`greeting_bigrams` returns a new `list[str]` of the overlapping two-character substrings of the complete greeting (not the name alone), including the `Hello, ` prefix, in greeting order with duplicates kept, so its length is always one less than the greeting's length in code points (for example `Ada` gives `['He', 'el', 'll', 'lo', 'o,', ', ', ' A', 'Ad', 'da']`); no Unicode normalization or case change is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 
 `greeting_unicode_names` returns a new `list[str]` with the Unicode character name of each code point of the complete greeting (not the name alone), including the `Hello, ` prefix, so a character outside the Basic Multilingual Plane contributes exactly one name (for example the last entry for `Ada` is `LATIN SMALL LETTER A`); a code point with no Unicode name, such as a control character or an unassigned code point, is given as a `U+XXXX` placeholder in uppercase hexadecimal with at least four digits (for example `U+0001`); no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 
