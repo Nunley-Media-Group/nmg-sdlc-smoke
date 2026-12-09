@@ -10,6 +10,12 @@ Major-version bumps are reserved for an approved spec line matching `**Version b
 
 ## [Unreleased]
 
+## [3.128.0] - 2026-12-09
+
+### Changed
+
+- Add greeting_morse library helper (#476)
+
 ## [3.127.0] - 2026-12-09
 
 ### Changed
