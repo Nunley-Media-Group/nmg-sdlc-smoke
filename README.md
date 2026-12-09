@@ -109,6 +109,7 @@ from nmg_sdlc_smoke import (
     greeting_shortest_word,
     greeting_slug,
     greeting_snake_case,
+    greeting_sorted_chars,
     greeting_camel_case,
     greeting_pascal_case,
     greeting_constant_case,
@@ -143,6 +144,7 @@ greeting_length("Ada")  # 10
 greeting_bytes("Ada")  # 10
 greeting_codepoints("Ada")  # [72, 101, 108, 108, 111, 44, 32, 65, 100, 97]
 greeting_codepoint_sum("Ada")  # 838
+greeting_sorted_chars("Ada")  # " ,AHadello"
 greeting_bigrams("Ada")  # ["He", "el", "ll", "lo", "o,", ", ", " A", "Ad", "da"]
 greeting_trigrams("Ada")  # ["Hel", "ell", "llo", "lo,", "o, ", ", A", " Ad", "Ada"]
 greeting_unicode_names("Ada")[-1]  # 'LATIN SMALL LETTER A'
@@ -288,6 +290,9 @@ greeting_uuid5("Ada")  # "088ae7fb-68a3-5967-9be2-ac26c7c30231"
 `greeting_casefold` applies Unicode casefolding to the complete greeting and uses the same validation as `greet`; it does not change `greet` or CLI output.
 `greeting_codepoints` returns a new `list[int]` of `ord()` values for each character of the complete greeting (not the name alone), including the `Hello, ` prefix, so a character outside the Basic Multilingual Plane contributes exactly one code point (for example `Ada` gives `[72, 101, 108, 108, 111, 44, 32, 65, 100, 97]`); no Unicode normalization is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_codepoint_sum` returns the `int` sum of the `ord()` values of every character of the complete greeting (not the name alone), including the `Hello, ` prefix, so it always equals `sum(greeting_codepoints(name))` (for example `Ada` gives `838`); no Unicode normalization or case change is applied, so precomposed and decomposed forms of the same visible name give different sums, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+
+`greeting_sorted_chars` returns the characters of the complete greeting (not the name alone), including the `Hello, ` prefix, sorted in ascending Unicode code-point order as a `str` with duplicates kept (for example `Ada` gives ` ,AHadello`), so spaces and punctuation sort before uppercase letters, which sort before lowercase letters; no case folding or Unicode normalization is applied, so a combining mark sorts as its own code point, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+
 `greeting_bigrams` returns a new `list[str]` of the overlapping two-character substrings of the complete greeting (not the name alone), including the `Hello, ` prefix, in greeting order with duplicates kept, so its length is always one less than the greeting's length in code points (for example `Ada` gives `['He', 'el', 'll', 'lo', 'o,', ', ', ' A', 'Ad', 'da']`); no Unicode normalization or case change is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_trigrams` returns a new `list[str]` of the overlapping three-character substrings of the complete greeting (not the name alone), including the `Hello, ` prefix, in greeting order with duplicates kept, so its length is always two less than the greeting's length in code points (for example `Ada` gives `['Hel', 'ell', 'llo', 'lo,', 'o, ', ', A', ' Ad', 'Ada']`); no Unicode normalization or case change is applied, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 
