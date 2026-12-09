@@ -110,6 +110,7 @@ from nmg_sdlc_smoke import (
     greeting_shell_quoted,
     greeting_shortest_word,
     greeting_slug,
+    greeting_smoke_mxglcl4a,
     greeting_snake_case,
     greeting_sorted_chars,
     greeting_camel_case,
@@ -173,6 +174,7 @@ greeting_nfkd("\ufb01ona")  # "Hello, fiona"
 greeting_reversed("Ada")  # "adA ,olleH"
 greeting_reversed_words("Mary Ann")  # "Ann Mary Hello,"
 greeting_slug("Ada Lovelace")  # "hello-ada-lovelace"
+greeting_smoke_mxglcl4a("Ada")  # "Hello, Ada [mxglcl4a]"
 greeting_snake_case("Ada Lovelace")  # "hello_ada_lovelace"
 greeting_camel_case("Ada Lovelace")  # "helloAdaLovelace"
 greeting_pascal_case("Ada Lovelace")  # "HelloAdaLovelace"
@@ -321,6 +323,7 @@ greeting_uuid5("Ada")  # "088ae7fb-68a3-5967-9be2-ac26c7c30231"
 `greeting_reversed` reverses the complete greeting by Unicode code point (not by grapheme cluster) and uses the same validation as `greet`; it does not change `greet` or CLI output.
 `greeting_reversed_words` splits the complete greeting (not the name alone), including the `Hello,` word, on runs of whitespace and returns its words in reverse order joined by single spaces in a `str` (for example `Mary Ann` gives `Ann Mary Hello,`); characters inside each word keep their order, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_slug` returns a lowercase ASCII slug of the complete greeting (not the name alone): it applies Unicode NFKD normalization and drops combining marks (so `Zoë` gives `hello-zoe`), lowercases, replaces every run of characters other than `a`–`z` and `0`–`9` with a single `-`, and trims leading and trailing `-` (for example `Ada Lovelace` gives `hello-ada-lovelace`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
+`greeting_smoke_mxglcl4a` returns the complete greeting followed by the literal suffix ` [mxglcl4a]` (for example `Ada` gives `Hello, Ada [mxglcl4a]`); it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_snake_case` returns the complete greeting (not the name alone) as a lowercase ASCII snake_case `str`: it applies the same normalization as `greeting_slug` but uses `_` as the separator, so it applies Unicode NFKD normalization and drops combining marks (so `Zoë` gives `hello_zoe`), lowercases, replaces every run of characters other than `a`–`z` and `0`–`9` with a single `_`, and trims leading and trailing `_` (for example `Ada Lovelace` gives `hello_ada_lovelace`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_camel_case` returns the complete greeting (not the name alone) as a lowerCamelCase ASCII `str`: it splits the `greeting_snake_case` result on `_`, keeps the first part, uppercases the first character of each later part, and joins the parts with no separator, so it inherits the same normalization (for example `Ada Lovelace` gives `helloAdaLovelace`, `Zoë` gives `helloZoe`, and `R2-D2` gives `helloR2D2`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.
 `greeting_pascal_case` returns the complete greeting (not the name alone) as an UpperCamelCase (PascalCase) ASCII `str`: it splits the `greeting_snake_case` result on `_`, uppercases the first character of every part, and joins the parts with no separator, so it inherits the same normalization (for example `Ada Lovelace` gives `HelloAdaLovelace`, `Zoë` gives `HelloZoe`, and `R2-D2` gives `HelloR2D2`); characters with no ASCII base, such as `李`, act as separators, and it inherits `greet`'s `ValueError("name must not be blank")` for empty, whitespace-only, and non-string names.

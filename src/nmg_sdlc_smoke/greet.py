@@ -29,6 +29,10 @@ def greet_many(names: Iterable[str]) -> list[str]:
 def greeting_length(name: str) -> int:
     return len(greet(name))
 
+
+def greeting_smoke_mxglcl4a(name: str) -> str:
+    return f"{greet(name)} [mxglcl4a]"
+
 def greeting_bytes(name: str) -> int:
     return len(greet(name).encode("utf-8"))
 
