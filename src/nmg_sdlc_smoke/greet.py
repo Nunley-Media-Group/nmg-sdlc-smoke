@@ -35,6 +35,9 @@ def greeting_bytes(name: str) -> int:
 def greeting_codepoints(name: str) -> list[int]:
     return [ord(ch) for ch in greet(name)]
 
+def greeting_codepoint_sum(name: str) -> int:
+    return sum(ord(ch) for ch in greet(name))
+
 def greeting_bigrams(name: str) -> list[str]:
     greeting = greet(name)
     return [greeting[i : i + 2] for i in range(len(greeting) - 1)]
