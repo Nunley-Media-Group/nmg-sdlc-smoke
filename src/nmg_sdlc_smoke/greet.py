@@ -421,6 +421,27 @@ def greeting_morse(name: str) -> str:
         ) from None
 
 
+_NATO_CODE_WORDS = {
+    "A": "Alfa", "B": "Bravo", "C": "Charlie", "D": "Delta", "E": "Echo",
+    "F": "Foxtrot", "G": "Golf", "H": "Hotel", "I": "India", "J": "Juliett",
+    "K": "Kilo", "L": "Lima", "M": "Mike", "N": "November", "O": "Oscar",
+    "P": "Papa", "Q": "Quebec", "R": "Romeo", "S": "Sierra", "T": "Tango",
+    "U": "Uniform", "V": "Victor", "W": "Whiskey", "X": "X-ray",
+    "Y": "Yankee", "Z": "Zulu",
+}
+
+
+def greeting_nato(name: str) -> str:
+    words = []
+    for char in greet(name):
+        if not char.isalpha():
+            continue
+        if not char.isascii():
+            raise ValueError("greeting contains letters without NATO code words")
+        words.append(_NATO_CODE_WORDS[char.upper()])
+    return " ".join(words)
+
+
 def greeting_url_encoded(name: str) -> str:
     return quote(greet(name), safe="")
 
